@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja"
+      th:fragment="Layout(title, content)"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Making_Map</title>
+
+    <link rel="dns-prefetch" href="//fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css?family=Nunito" rel="stylesheet">
+
+</head>
+<body>
+<div id="app" th:replace="~{layout/index :: layout(~{::title}, ~{::#content})}">
+    <main id="content">
+        <div class="mx-auto text-center w-75">
+            <h2 class="mt-5 mb-3">メニュー</h2>
+            <div class="border mt-4">
+                <a  th:href="@{/home/search}">
+                <h3 class="py-4">作品を見る</h3>
+                </a>
+             </div>
+            <div class="border mt-4">
+                <h3 class="mx-auto px-2 py-4 w-50">地図の作成</h3>
+                <div class="d-flex border w-100">
+                    <a class="w-50">
+                    <p class="my-auto px-2 py-4">新規作成</p></a>
+                    <span class="border-end"></span>
+                    <a class="w-50">
+                    <p class="my-auto px-2 py-4">ファイルから開く</p></a>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+</body>
+</html>

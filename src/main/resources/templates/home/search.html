@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja"
+      th:fragment="Layout(title, content)"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Map検索</title>
+
+    <link rel="dns-prefetch" href="//fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css?family=Nunito" rel="stylesheet">
+</head>
+<body>
+<div id="app" th:replace="~{layout/index :: layout(~{::title}, ~{::#content})}">
+    <main id="content">
+        <form th:action="@{/home/search}" method="get" class="text-center my-5">
+            <label><input type="text" name="name" id="name" placeholder="テキスト入力"></label>
+            <label>
+                <button type="submit" class="btn btn-primary">検索</button>
+            </label>
+        </form>
+        <table class="border">
+            <tr>
+            <th th:text="${username}">
+                ユーザー名
+            </th>
+            <th th:text="${thumbnail}">
+                サムネイル
+            </th>
+            <th th:text="${name}">
+                タイトル
+            </th>
+            <th th:text="${comment}">
+                コメント
+            </th>
+
+            </tr>
+        </table>
+    </main>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Header</title>
+    </head>
+　
+<body>
+<div th:replace="~{layout/index :: layout(~{::title}, ~{::#content})}">
+    <header th:fragment="header" class="navbar navbar-expand-md navbar-light bg-white shadow-sm mb-4">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div>
+                <a class="navbar-brand" th:href="@{/}">
+                    <img th:src="@{/assets/logo/logo.svg}" alt="making_map" style="height: 84px; width: auto;">
+                </a>
+            </div>
+            <div class="d-flex align-items-center">
+                <a class="d-inline-flex align-items-center gap-2 text-decoration-none">
+                    <span class="material-symbols-outlined my-auto fs-2 lh-1">account_circle</span>
+                </a>
+                <span class="my-auto">ユーザー名:<span th:text="${username != null ? username : 'ゲスト'}"></span></span>
+
+            </div>
+            <div>
+                <form method="post" th:action="@{/logout}" sec:authorize="isAuthenticated()">
+                    <button type="submit" class="navbar-brand btn btn-secondary text-light mx-auto">ログアウト</button>
+                </form>
+            </div>
+        </div>
+        <div th:unless="${header !='login' and  header !='index'}">
+            <button type="button" onclick="history.back()" class="fixed-back-btn">〈 戻る</button>
+        </div>
+    </header>
+</div>
+</body>
+</html>

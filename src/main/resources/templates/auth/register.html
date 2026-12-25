@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja"
+      th:fragment="Layout(title, content)"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:replace="${title}">Making_Map新規登録</title>
+
+    <link rel="dns-prefetch" href="//fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css?family=Nunito" rel="stylesheet">
+</head>
+<body>
+<div id="app" th:replace="~{layout/index :: layout(~{::title}, ~{::#content})}">
+    <main id="content" class="mx-auto text-center w-50">
+        <h4 class="my-5">新規登録</h4>
+        <form th:action="@{/auth/register}" th:object="${registerInput}" method="post">
+            <div class="mx-auto mt-4 mb-1 text-start">
+                <p class="error-messege" th:if="${#fields.hasError('email')}" th:errors="*{email}"></p>
+                <p class="error-messege" th:if="${#fields.hasError('email')}" th:errors="*{email}"></p>
+                <p class="error-messege" th:if="${#fields.hasError('email')}" th:errors="*{email}"></p>
+                <p class="error-messege" th:if="${#fields.hasError('email')}" th:errors="*{email}"></p>
+                <p class="error-messege" th:if="${#fields.hasError('email')}" th:errors="*{email}"></p>
+                <div>
+                    <label for="role" class="my-2">権限</label>
+                    <select name="role" class="form-control" id="role" th:field="*{role}">
+                        <option value="" selected>選択してください</option>
+                        <option value="1">閲覧者</option>
+                        <option value="2">作成者</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="email" class="my-2">メールアドレス</label>
+                    <input type="text" class="form-control" name="email" id="email" th:field="*{email}"
+                           placeholder="登録するメールアドレスを入力">
+                </div>
+                <div>//作成者のときのみ表示
+                    <label for="username" class="my-2">ユーザー名</label>
+                    <input type="text" class="form-control" name="username" id="username" th:field="*{username}"
+                           placeholder="登録するユーザー名を入力">
+                </div>
+                <div>
+                    <label for="password" class="my-2">パスワード</label>
+                    <input type="text" class="form-control" name="password" id="password" th:field="*{password}"
+                           placeholder="パスワードを入力">
+                </div>
+                <div>
+                    <label for="passwordConfirm" class="my-2">確認用パスワード</label>
+                    <input type="password" class="form-control" name="passwordConfirm" id="passwordConfirm"
+                           th:field="*{passwordConfirm}"
+                           placeholder="同じパスワードを入力">
+                </div>
+            </div>
+            <div class="my-5">
+                <a>
+                    <button type="submit" class="btn btn-secondary fs-5 w-50" th:href="@{/auth/oneTimeRegister}">
+                        ワンタイムパスワードを<br> 受け取る
+                    </button>
+                </a>
+            </div>
+        </form>
+    </main>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title != null ? title :'無題'}">無題</title>
+</head>
+<body>
+<div id="app" th:replace="~{layout/index :: layout(~{::title}, ~{::#content})}">
+    <main id="content">
+        <div class="position-sticky top-0 mx-auto my-2">
+            <div class="d-flex justify-content-around">
+                <div>
+                    <button>距離計測</button>
+                </div>
+                <div>タイトル</div>
+                <div>
+                    <button>終了</button>
+                </div>
+            </div>
+            <div class="icon-grid my-3">
+                <div>
+                    <button type="button"><span class="material-symbols-outlined" style="grid-column:1; grid-row:1;">web_asset</span></button>
+                    <span class="icon-tooltip">保存</span>
+                    <div class="icon-sort">
+                        <p><span class="material-symbols-outlined">save_as</span>形式を指定して保存</p>
+                        <p><span class="material-symbols-outlined">description</span>形式を指定して保存</p>
+                        <p><span class="material-symbols-outlined">crop</span>範囲を指定して保存</p>
+                        <p><span class="material-symbols-outlined">upload_file</span>保存して投稿</p>
+                        <p><span class="material-symbols-outlined">edit_square</span>名前を付けて保存</p>
+                    </div>　　　
+                </div>
+                <div><button type="button"><span class="material-symbols-outlined" style="grid-column:1; grid-row:2;">arrow_range</span></button>
+                    <span class="icon-tooltip">進退</span>
+                    <div class="icon-sort">
+                        <p><span class="material-symbols-outlined">line_start_arrow</span>進む</p>
+                        <p><span class="material-symbols-outlined">line_end_arrow</span>戻る</p>
+                    </div>
+                </div>
+                <div><button type="button"><span class="material-symbols-outlined" style="grid-column:2; grid-row:1;">arrow_selector_tool</span></button>
+                    <span class="icon-tooltip">選択</span>
+                    <div class="icon-sort">
+                        <p><span class="material-symbols-outlined">dialogs</span>オブジェクト選択</p>
+                        <p><span class="material-symbols-outlined">line_end_square</span>オブジェクトのパス選択</p>
+                    </div>
+                </div>
+                <div><button type="button"><span class="material-symbols-outlined" style="grid-column:2; grid-row:2;">draw</span></button><span class="icon-tooltip">ペン</span></div>
+                <div><button type="button"><span class="material-symbols-outlined" style="grid-column:3; grid-row:1;">back_hand</span></button><span class="icon-tooltip">手のひら</span></div>
+                <div><button type="button"><span class="material-symbols-outlined" style="grid-column:3; grid-row:2;">ink_eraser</span></button><span class="icon-tooltip">ケシゴム</span></div>
+                <div><button type="button"><span class="material-symbols-outlined" style="grid-column:4; grid-row:1;">zoom_out_map</span></button>
+                    <span class="icon-tooltip">ズーム</span>
+                    <div class="icon-sort">
+                        <p><span class="material-symbols-outlined">zoom_in</span>拡大</p>
+                        <p><span class="material-symbols-outlined">zoom_out</span>縮小</p>
+                    </div>
+                </div>
+                <div><button type="button"><span class="material-symbols-outlined" style="grid-column:4; grid-row:2;">broken_image</span></button>
+                    <span class="icon-tooltip">地形</span>
+                    <div class="icon-sort">
+                        <p><span class="material-symbols-outlined">airwave</span>川</p>
+                        <p><span class="material-symbols-outlined">grass</span>平原</p>
+                        <p><span class="material-symbols-outlined">forest</span>森</p>
+                        <p><span class="material-symbols-outlined">mountain_flag</span>山</p>
+                    </div>
+                </div>
+                <div><button type="button"><span class="material-symbols-outlined" style="grid-column:5; grid-row:1;">home_work</span></button>
+                    <span class="icon-tooltip">建物</span>
+                    <div class="icon-sort">
+                        <p><span class="material-symbols-outlined">crop_16_9</span>長方形</p>
+                        <p><span class="material-symbols-outlined">crop_square</span> 正方形</p>
+                        <p><span class="material-symbols-outlined">change_history</span>三角形</p>
+                        <p><span class="material-symbols-outlined">circle</span>円</p>
+                    </div>
+                </div>
+                <div>
+                    <button type="button"><span class="material-symbols-outlined" style="grid-column:5; grid-row:2;">edit_road</span></button>
+                    <span class="icon-tooltip">道路</span>
+                    <div class="icon-sort">
+                        <p><span class="material-symbols-outlined">directions_car</span>車道</p>
+                        <p><span class="material-symbols-outlined">directions_walk</span>歩道</p>
+                        <p><span class="material-symbols-outlined">directions_subway</span>電車</p>
+                    </div>
+                </div>
+                <div><button type="button"><span class="material-symbols-outlined" style="grid-column:6; grid-row:1;">highlight_text_cursor</span></button>
+                    <span class="icon-tooltip">アイコン</span>
+                    <div class="icon-sort">
+                        <p>道路標識</p>
+                        <p>施設</p>
+                    </div>　
+                </div>
+                <div><button type="button"><span class="material-symbols-outlined" style="grid-column:6; grid-row:2;">language_japanese_kana</span></button><span class="icon-tooltip">テキスト</span></div>
+                <div><button type="button"><span class="material-symbols-outlined" style="grid-column:7; grid-row:1;">side_navigation</span></button><span class="icon-tooltip">サイドバー</span></div>
+                <div><button type="button"><span class="material-symbols-outlined" style="grid-column:7; grid-row:2;">search</span></button><span class="icon-tooltip">外部検索</span></div>
+            </div>
+            <div class="right-0">
+                <div class="d-flex">
+                    <div>プロパティ</div>
+                    <div>レイヤー</div>
+                    <div>アートボート</div>
+                </div>
+                <div>XYHW
+                    回転
+                    反転
+                    塗り
+                    線
+                    不透明度
+                    文字の大きさ
+                </div>
+                <div>
+                    アイコン
+                    テキスト
+                    標識
+                    建物
+                    道路
+                    地形　　　　
+                </div>
+                <div>アートボート
+                    HW
+                    定規
+                    方眼
+                </div>
+            </div>
+        </div>
+        <canvas id="myCanvas" width="2000" height="4000" class="light border border-3 border-secondary m-2 "></canvas>
+    </main>
+</div>
+
+</body>
+</html>

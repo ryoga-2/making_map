@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja"
+      th:fragment="Layout(title, content)"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ログイン画面</title>
+
+    <link rel="dns-prefetch" href="//fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css?family=Nunito" rel="stylesheet">
+
+</head>
+<body>
+<div id="app">
+    <main id="content" class="mx-auto text-center w-50">
+        <h4 class="my-5">ログイン</h4>
+        <form th:action="@{/login}" th:object="${ }" method="post">
+            <div class="mx-auto mt-4 mb-1 text-start">
+                <p class="error-messege" th:if="${#fields.hasError('username')}" th:errors="*{username}"></p>
+                <p class="error-messege" th:if="${#fields.hasError('password')}" th:errors="*{password}"></p>
+                <div>
+                    <label for="username" class="mb-2 ">ログインID</label>
+                    <input type="text" class="form-control" name="username" id="username" th:field="*{username}"
+                           placeholder="メールアドレスもしくはユーザー名を入力" required autofocus>
+                    <p class="error-messege" th:if="${#fields.hasError('username')}" th:errors="*{username}"></p>
+                </div>
+                <div>
+                    <label for="password" class="mt-4 mb-2">パスワード</label>
+                    <input type="password" class="form-control" name="password" id="password" th:field="*{password}"
+                           placeholder="パスワードを入力">
+                </div>
+            </div>
+            <div class="text-end">
+                <a class="">パスワードを忘れた方</a>
+            </div>
+            <div class="my-5">
+                <a>
+                    <button type="submit" class="btn btn-secondary fs-2 w-75">ログイン</button>
+                </a>
+            </div>
+            <div class="my-5">
+                <a>
+                    <button type="button" class="btn btn-secondary fs-2 w-50" th:href="@{/auth/register}">新規登録</button>
+                </a>
+            </div>
+        </form>
+    </main>
+</div>
+
+</body>
+</html>
